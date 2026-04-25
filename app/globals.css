@@ -5,6 +5,27 @@
   --foreground: #171717;
 }
 
+@layer components {
+  .nav-link {
+    @apply relative px-3 py-2 text-sm font-medium text-white;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    height: 2px;
+    width: 0;
+    background: white;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
